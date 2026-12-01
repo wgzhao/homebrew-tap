@@ -57,7 +57,7 @@ jobs:
               echo '```'
             } > "$RUNNER_TEMP/pr-body.md"
             gh pr create \
-              --base main \
+              --base master \
               --head "$branch" \
               --title "Bump formulae to latest upstream releases" \
               --body-file "$RUNNER_TEMP/pr-body.md"
