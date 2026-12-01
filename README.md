@@ -7,7 +7,7 @@ Formulae for [wgzhao](https://github.com/wgzhao)'s command-line tools.
 | Formula | Installs | Description |
 | --- | --- | --- |
 | [lingbox](#lingbox) | `lingbox` | Developer CLI toolbox: encoding, hashing, QR codes, format conversion, terminal image display, and network/IP utilities |
-| [hdfs](#hdfs) | `hdfs` | Native Go HDFS client with Hadoop FileSystem-like commands |
+| [hdfs-go](#hdfs) | `hdfs` | Native Go HDFS client with Hadoop FileSystem-like commands |
 | [hive-go](#hive-go) | `hive` | Pure-Go HiveServer2 client and CLI |
 
 ## Install
@@ -16,14 +16,14 @@ Formulae for [wgzhao](https://github.com/wgzhao)'s command-line tools.
 brew tap wgzhao/tap
 brew trust wgzhao/tap   # required on Homebrew 6+ for non-official taps
 brew install lingbox
-brew install hdfs
+brew install hdfs-go
 brew install hive-go
 ```
 
 Or install a single formula by fully qualified name, which trusts only that formula:
 
 ```sh
-brew install wgzhao/tap/hdfs
+brew install wgzhao/tap/hdfs-go
 brew install wgzhao/tap/hive-go
 ```
 

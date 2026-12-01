@@ -53,7 +53,7 @@ T = TypeVar("T")
 
 FORMULAE = [
     {
-        "formula": "Formula/hdfs.rb",
+        "formula": "Formula/hdfs-go.rb",
         "repo": "wgzhao/hdfs",
         "assets": {
             ("macos", "arm"): "gohdfs-{tag}-darwin-arm64.tar.gz",
