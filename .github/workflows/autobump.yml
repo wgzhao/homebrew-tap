@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: autobump
@@ -20,6 +19,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Always operate on master, even if dispatched from another branch.
+          ref: master
 
       - name: Update formulae
         id: bump
@@ -34,31 +36,28 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Open pull request
+      - name: Commit and push to master
         if: steps.bump.outputs.changed == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          branch=autobump/formulae
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B "$branch"
           git add Formula
           git commit -m "Bump formulae to latest upstream releases"
-          git push --force origin "$branch"
 
-          if [ "$(gh pr list --head "$branch" --state open --json number --jq 'length')" = "0" ]; then
-            {
-              echo "Automated formula update from upstream GitHub Releases."
-              echo
-              echo '```'
-              grep -v '^::' "$RUNNER_TEMP/autobump.log" || true
-              echo '```'
-            } > "$RUNNER_TEMP/pr-body.md"
-            gh pr create \
-              --base master \
-              --head "$branch" \
-              --title "Bump formulae to latest upstream releases" \
-              --body-file "$RUNNER_TEMP/pr-body.md"
-          fi
+          # Retry in case master moved while this job was running.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:master; then
+              echo "Pushed to master."
+              exit 0
+            fi
+            echo "Push rejected (attempt $attempt), rebasing onto latest master..."
+            git fetch origin master
+            if ! git rebase origin/master; then
+              git rebase --abort || true
+              echo "::error::Rebase conflict; leaving master untouched for the next run."
+              exit 1
+            fi
+          done
+          echo "::error::Failed to push to master after 3 attempts."
+          exit 1
