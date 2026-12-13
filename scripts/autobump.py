@@ -73,6 +73,16 @@ FORMULAE = [
         },
     },
     {
+        "formula": "Formula/mongo-go.rb",
+        "repo": "wgzhao/mongo-go",
+        "assets": {
+            ("macos", "arm"): "mongo-go_{tag}_darwin_arm64.tar.gz",
+            ("macos", "intel"): "mongo-go_{tag}_darwin_amd64.tar.gz",
+            ("linux", "arm"): "mongo-go_{tag}_linux_arm64.tar.gz",
+            ("linux", "intel"): "mongo-go_{tag}_linux_amd64.tar.gz",
+        },
+    },
+    {
         "formula": "Formula/lingbox.rb",
         "repo": "wgzhao/ling-box",
         "assets": {

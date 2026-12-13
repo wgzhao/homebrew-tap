@@ -9,6 +9,7 @@ Formulae for [wgzhao](https://github.com/wgzhao)'s command-line tools.
 | [lingbox](#lingbox) | `lingbox` | Developer CLI toolbox: encoding, hashing, QR codes, format conversion, terminal image display, and network/IP utilities |
 | [hdfs-go](#hdfs) | `hdfs` | Native Go HDFS client with Hadoop FileSystem-like commands |
 | [hive-go](#hive-go) | `hive` | Pure-Go HiveServer2 client and CLI |
+| [mongo-go](#mongo-go) | `mongo-go` | Pure-Go MongoDB shell with a built-in SQL-like query engine |
 
 ## Install
 
@@ -18,6 +19,7 @@ brew trust wgzhao/tap   # required on Homebrew 6+ for non-official taps
 brew install lingbox
 brew install hdfs-go
 brew install hive-go
+brew install mongo-go
 ```
 
 Or install a single formula by fully qualified name, which trusts only that formula:
@@ -25,6 +27,7 @@ Or install a single formula by fully qualified name, which trusts only that form
 ```sh
 brew install wgzhao/tap/hdfs-go
 brew install wgzhao/tap/hive-go
+brew install wgzhao/tap/mongo-go
 ```
 
 > `gohdfs` was renamed to `hdfs`. Installed copies migrate automatically on
@@ -65,6 +68,23 @@ hive -u hive2://127.0.0.1:10000/default -n hive -e "SELECT 1"
 > brew unlink hive && brew link hive-go
 > ```
 
+## mongo-go
+
+[mongo-go](https://github.com/wgzhao/mongo-go) is a pure-Go, zero-CGO MongoDB
+shell and a lightweight alternative to the Node.js-based `mongosh`. It embeds
+the `goja` JavaScript engine, so it runs `mongosh`-compatible scripts without
+Node.js, and it also supports ad-hoc SQL queries (`SELECT`, `GROUP BY`, `JOIN`,
+`EXPLAIN`) over MongoDB collections.
+
+mongo-go v0.5.0 is a pre-1.0 release. Its flags and behavior may change between
+minor versions.
+
+```sh
+mongo-go --version
+mongo-go "mongodb://127.0.0.1:27017/test"
+mongo-go --eval "db.users.find({age: {$gt: 18}})"
+```
+
 ## Platforms
 
 All formulae install prebuilt static binaries from GitHub Releases:
@@ -74,6 +94,7 @@ All formulae install prebuilt static binaries from GitHub Releases:
 | lingbox | yes | yes | yes | yes |
 | hdfs | yes | yes | yes | yes |
 | hive-go | yes | yes | yes | yes |
+| mongo-go | yes | yes | yes | yes |
 
 ## Automation
 
