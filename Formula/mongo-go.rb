@@ -9,23 +9,23 @@ class MongoGo < Formula
   # self-contained and have no runtime dependencies.
   on_macos do
     on_arm do
-      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.0/mongo-go_v0.5.0_darwin_arm64.tar.gz"
-      sha256 "42c09172ed3be473d1873f461c2ba3613749c16d2c5b33c85ee109676d688534"
+      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.1/mongo-go_v0.5.1_darwin_arm64.tar.gz"
+      sha256 "035f0e9252951e1c6ce27f06cc11c32861dc820c19bddbfa3809ca3bcd78d54a"
     end
     on_intel do
-      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.0/mongo-go_v0.5.0_darwin_amd64.tar.gz"
-      sha256 "7150c858418101fbbe18bd47ed6cc555e938961398bd2b1a4827a83bdc906871"
+      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.1/mongo-go_v0.5.1_darwin_amd64.tar.gz"
+      sha256 "ae3cbd237193ccbb8728be2c33828bf82d62311e8c4f3a96b8c54a0856c98fe5"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.0/mongo-go_v0.5.0_linux_arm64.tar.gz"
-      sha256 "26a5520d099deb73f470cb04515d7edbc8022ae49508dda09651902094ffc1e9"
+      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.1/mongo-go_v0.5.1_linux_arm64.tar.gz"
+      sha256 "19147900dc840f60bfc82ff82d7bb2003c7155f39f29bf1d64adb5f17cfd7db8"
     end
     on_intel do
-      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.0/mongo-go_v0.5.0_linux_amd64.tar.gz"
-      sha256 "996f0b8d4e23356e37078d3d75f6fad2171c7744328d22f834076e5fb5ddfeef"
+      url "https://github.com/wgzhao/mongo-go/releases/download/v0.5.1/mongo-go_v0.5.1_linux_amd64.tar.gz"
+      sha256 "d853c06afd0aeeb7939429d6f2741b9c571f6595266c133a37c9d369260f3456"
     end
   end
 
