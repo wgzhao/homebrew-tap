@@ -36,7 +36,7 @@ brew install wgzhao/tap/mongo-go
 
 ## lingbox
 
-[lingbox](https://github.com/wgzhao/ling-box) (玲珑盒) is a cross-platform CLI toolbox for developers: URL/base64/unicode encoding, bcrypt hashing, QR codes, password/UUID generation, JSON/YAML/CSV conversion, terminal image display, and network/IP utilities.
+[lingbox](https://github.com/wgzhao/lingbox) (玲珑盒) is a cross-platform CLI toolbox for developers: URL/base64/unicode encoding, bcrypt hashing, QR codes, password/UUID generation, JSON/YAML/CSV conversion, terminal image display, and network/IP utilities.
 
 ```sh
 lingbox --help

@@ -84,7 +84,7 @@ FORMULAE = [
     },
     {
         "formula": "Formula/lingbox.rb",
-        "repo": "wgzhao/ling-box",
+        "repo": "wgzhao/lingbox",
         "assets": {
             ("macos", "arm"): "lingbox-macos-arm64",
             ("macos", "intel"): "lingbox-macos-x86-64",
