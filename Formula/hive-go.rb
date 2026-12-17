@@ -35,6 +35,7 @@ class HiveGo < Formula
     else
       bin.install "hive" => "hive-go"
     end
+    (libexec/"compat").install_symlink bin/"hive-go" => "hive"
   end
 
   def caveats
@@ -42,11 +43,13 @@ class HiveGo < Formula
       This formula installs the `hive-go` command so it can coexist safely with
       Homebrew core's Apache Hive (`hive`).
 
-      To also invoke it as `hive`, define a shell alias (interactive shells only):
-        alias hive=hive-go
-
-      Or install a compatibility symlink (hive-go v0.7.0+):
-        hive-go shim install
+      To also invoke it as `hive`, choose one of:
+        1. Add the compatibility directory to your PATH (updates automatically on brew upgrade):
+             export PATH="#{opt_libexec}/compat:$PATH"
+        2. Define a shell alias (interactive shells only, leaves scripts untouched):
+             alias hive=hive-go
+        3. Create a symlink with the built-in shim command (hive-go v0.7.0+):
+             hive-go shim install
 
       hive-go #{version} is a pre-1.0 public preview. Its flags and Go API may
       change without notice.
@@ -55,5 +58,6 @@ class HiveGo < Formula
 
   test do
     assert_match version.to_s, shell_output("#{bin}/hive-go --version")
+    assert_match version.to_s, shell_output("#{libexec}/compat/hive --version")
   end
 end

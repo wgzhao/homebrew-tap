@@ -7,7 +7,7 @@ Formulae for [wgzhao](https://github.com/wgzhao)'s command-line tools.
 | Formula | Installs | Description |
 | --- | --- | --- |
 | [lingbox](#lingbox) | `lingbox` | Developer CLI toolbox: encoding, hashing, QR codes, format conversion, terminal image display, and network/IP utilities |
-| [hdfs-go](#hdfs-go) | `hdfs-go` | Native Go HDFS client with Hadoop FileSystem-like commands |
+| [hdfs-go](#hdfs-go) | `hdfs` | Native Go HDFS client with Hadoop FileSystem-like commands |
 | [hive-go](#hive-go) | `hive-go` | Pure-Go HiveServer2 client and CLI |
 | [mongo-go](#mongo-go) | `mongo-go` | Pure-Go MongoDB shell with a built-in SQL-like query engine |
 
@@ -44,14 +44,12 @@ lingbox --help
 
 ## hdfs-go
 
-[hdfs-go](https://github.com/wgzhao/hdfs) is a native Go client for HDFS. The formula installs the `hdfs-go` command-line client, which provides `ls`, `put`, `get`, `cat`, `mkdir`, `rm`, and other Hadoop FileSystem-like commands without requiring a JVM or a local Hadoop installation.
+[hdfs-go](https://github.com/wgzhao/hdfs) is a native Go client for HDFS. The formula installs the `hdfs` command-line client, which provides `ls`, `put`, `get`, `cat`, `mkdir`, `rm`, and other Hadoop FileSystem-like commands without requiring a JVM or a local Hadoop installation.
 
 ```sh
-hdfs-go --version
-hdfs-go ls /user
+hdfs --version
+hdfs ls /user
 ```
-
-To also invoke it as `hdfs` alongside or instead of the official Hadoop CLI, set `alias hdfs=hdfs-go` in your shell or run `hdfs-go shim install` to create a compatibility symlink.
 
 ## hive-go
 
@@ -64,7 +62,18 @@ hive-go --version
 hive-go -u hive2://127.0.0.1:10000/default -n hive -e "SELECT 1"
 ```
 
-To also invoke it as `hive`, set `alias hive=hive-go` in your shell or run `hive-go shim install` to create a compatibility symlink.
+To also invoke it as `hive`, choose one of:
+
+```sh
+# 1. Prepend Homebrew's compatibility directory to PATH (tracks brew upgrades automatically)
+export PATH="$(brew --prefix hive-go)/libexec/compat:$PATH"
+
+# 2. Interactive shell alias only (leaves scripts untouched)
+alias hive=hive-go
+
+# 3. Built-in compatibility symlink (hive-go v0.7.0+)
+hive-go shim install
+```
 
 ## mongo-go
 

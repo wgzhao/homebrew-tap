@@ -56,10 +56,10 @@ FORMULAE = [
         "formula": "Formula/hdfs-go.rb",
         "repo": "wgzhao/hdfs",
         "assets": {
-            ("macos", "arm"): "hdfs-go-{tag}-darwin-arm64.tar.gz",
-            ("macos", "intel"): "hdfs-go-{tag}-darwin-amd64.tar.gz",
-            ("linux", "arm"): "hdfs-go-{tag}-linux-arm64.tar.gz",
-            ("linux", "intel"): "hdfs-go-{tag}-linux-amd64.tar.gz",
+            ("macos", "arm"): "gohdfs-{tag}-darwin-arm64.tar.gz",
+            ("macos", "intel"): "gohdfs-{tag}-darwin-amd64.tar.gz",
+            ("linux", "arm"): "gohdfs-{tag}-linux-arm64.tar.gz",
+            ("linux", "intel"): "gohdfs-{tag}-linux-amd64.tar.gz",
         },
     },
     {
