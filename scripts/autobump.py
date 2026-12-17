@@ -66,10 +66,10 @@ FORMULAE = [
         "formula": "Formula/hive-go.rb",
         "repo": "wgzhao/hive-go",
         "assets": {
-            ("macos", "arm"): "hive-{tag}-darwin-arm64.tar.gz",
-            ("macos", "intel"): "hive-{tag}-darwin-amd64.tar.gz",
-            ("linux", "arm"): "hive-{tag}-linux-arm64.tar.gz",
-            ("linux", "intel"): "hive-{tag}-linux-amd64.tar.gz",
+            ("macos", "arm"): "hive-go-{tag}-darwin-arm64.tar.gz",
+            ("macos", "intel"): "hive-go-{tag}-darwin-amd64.tar.gz",
+            ("linux", "arm"): "hive-go-{tag}-linux-arm64.tar.gz",
+            ("linux", "intel"): "hive-go-{tag}-linux-amd64.tar.gz",
         },
     },
     {
@@ -84,7 +84,7 @@ FORMULAE = [
     },
     {
         "formula": "Formula/lingbox.rb",
-        "repo": "wgzhao/ling-box",
+        "repo": "wgzhao/lingbox",
         "assets": {
             ("macos", "arm"): "lingbox-macos-arm64",
             ("macos", "intel"): "lingbox-macos-x86-64",
