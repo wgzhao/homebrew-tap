@@ -9,23 +9,23 @@ class HiveGo < Formula
   # self-contained and have no runtime dependencies.
   on_macos do
     on_arm do
-      url "https://github.com/wgzhao/hive-go/releases/download/v0.6.0/hive-v0.6.0-darwin-arm64.tar.gz"
-      sha256 "f883d247a541b40327b1992c69412a76f746ba9603f82216bb0cf08fb748381e"
+      url "https://github.com/wgzhao/hive-go/releases/download/v0.7.0/hive-go-v0.7.0-darwin-arm64.tar.gz"
+      sha256 "d1dbc3e542e1e9165353257464da89cbd3d1ffbaa855fc07bc9e06f7ca7e6cda"
     end
     on_intel do
-      url "https://github.com/wgzhao/hive-go/releases/download/v0.6.0/hive-v0.6.0-darwin-amd64.tar.gz"
-      sha256 "27498d3bbcced7d5259ece65b68f7a216ee4324aaf6b5531fe64bb30987d958e"
+      url "https://github.com/wgzhao/hive-go/releases/download/v0.7.0/hive-go-v0.7.0-darwin-amd64.tar.gz"
+      sha256 "3b73c2380fddd88eebf9736093618889c8638d6a3980d499fcedfe9127c1363c"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/wgzhao/hive-go/releases/download/v0.6.0/hive-v0.6.0-linux-arm64.tar.gz"
-      sha256 "40cd1620e3fbc93a5b9cea473600b2f411472394dbe536d635f112a6ac2cece8"
+      url "https://github.com/wgzhao/hive-go/releases/download/v0.7.0/hive-go-v0.7.0-linux-arm64.tar.gz"
+      sha256 "d207743e4fb2400015905aa6cdb4253fc2668f5e7ff6283f43152ce0aea8ed5a"
     end
     on_intel do
-      url "https://github.com/wgzhao/hive-go/releases/download/v0.6.0/hive-v0.6.0-linux-amd64.tar.gz"
-      sha256 "4130fb5336667f612a5298954180108d844c47c6af69ecb2595d03c16e9909ee"
+      url "https://github.com/wgzhao/hive-go/releases/download/v0.7.0/hive-go-v0.7.0-linux-amd64.tar.gz"
+      sha256 "b6fe67814a16b4308d9f49726a8fe3e5daad8164726fb9c5d9b6e681d4bca9a0"
     end
   end
 
