@@ -56,20 +56,20 @@ FORMULAE = [
         "formula": "Formula/hdfs-go.rb",
         "repo": "wgzhao/hdfs",
         "assets": {
-            ("macos", "arm"): "gohdfs-{tag}-darwin-arm64.tar.gz",
-            ("macos", "intel"): "gohdfs-{tag}-darwin-amd64.tar.gz",
-            ("linux", "arm"): "gohdfs-{tag}-linux-arm64.tar.gz",
-            ("linux", "intel"): "gohdfs-{tag}-linux-amd64.tar.gz",
+            ("macos", "arm"): "hdfs-go-{tag}-darwin-arm64.tar.gz",
+            ("macos", "intel"): "hdfs-go-{tag}-darwin-amd64.tar.gz",
+            ("linux", "arm"): "hdfs-go-{tag}-linux-arm64.tar.gz",
+            ("linux", "intel"): "hdfs-go-{tag}-linux-amd64.tar.gz",
         },
     },
     {
         "formula": "Formula/hive-go.rb",
         "repo": "wgzhao/hive-go",
         "assets": {
-            ("macos", "arm"): "hive-{tag}-darwin-arm64.tar.gz",
-            ("macos", "intel"): "hive-{tag}-darwin-amd64.tar.gz",
-            ("linux", "arm"): "hive-{tag}-linux-arm64.tar.gz",
-            ("linux", "intel"): "hive-{tag}-linux-amd64.tar.gz",
+            ("macos", "arm"): "hive-go-{tag}-darwin-arm64.tar.gz",
+            ("macos", "intel"): "hive-go-{tag}-darwin-amd64.tar.gz",
+            ("linux", "arm"): "hive-go-{tag}-linux-arm64.tar.gz",
+            ("linux", "intel"): "hive-go-{tag}-linux-amd64.tar.gz",
         },
     },
     {

@@ -30,11 +30,28 @@ class HdfsGo < Formula
   end
 
   def install
-    bin.install "hdfs"
-    bash_completion.install "bash_completion" => "hdfs"
+    if File.exist?("hdfs-go")
+      bin.install "hdfs-go"
+    else
+      bin.install "hdfs" => "hdfs-go"
+    end
+    bash_completion.install "bash_completion" => "hdfs-go"
+  end
+
+  def caveats
+    <<~EOS
+      This formula installs the `hdfs-go` command so it can coexist safely with
+      the official Hadoop `hdfs` CLI.
+
+      To also invoke it as `hdfs`, define a shell alias (interactive shells only):
+        alias hdfs=hdfs-go
+
+      Or install a compatibility symlink (hdfs-go v2.13.0+):
+        hdfs-go shim install
+    EOS
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/hdfs --version")
+    assert_match version.to_s, shell_output("#{bin}/hdfs-go --version")
   end
 end

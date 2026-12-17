@@ -30,14 +30,23 @@ class HiveGo < Formula
   end
 
   def install
-    bin.install "hive"
+    if File.exist?("hive-go")
+      bin.install "hive-go"
+    else
+      bin.install "hive" => "hive-go"
+    end
   end
 
   def caveats
     <<~EOS
-      This formula installs the `hive` command. Homebrew core also provides
-      Apache Hive as `hive`; keep only one linked at a time:
-        brew unlink hive && brew link hive-go
+      This formula installs the `hive-go` command so it can coexist safely with
+      Homebrew core's Apache Hive (`hive`).
+
+      To also invoke it as `hive`, define a shell alias (interactive shells only):
+        alias hive=hive-go
+
+      Or install a compatibility symlink (hive-go v0.7.0+):
+        hive-go shim install
 
       hive-go #{version} is a pre-1.0 public preview. Its flags and Go API may
       change without notice.
@@ -45,6 +54,6 @@ class HiveGo < Formula
   end
 
   test do
-    assert_match version.to_s, shell_output("#{bin}/hive --version")
+    assert_match version.to_s, shell_output("#{bin}/hive-go --version")
   end
 end
