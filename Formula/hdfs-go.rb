@@ -9,23 +9,23 @@ class HdfsGo < Formula
   # self-contained and have no runtime dependencies.
   on_macos do
     on_arm do
-      url "https://github.com/wgzhao/hdfs/releases/download/v2.12.0/gohdfs-v2.12.0-darwin-arm64.tar.gz"
-      sha256 "607f794f190c9e9490c5b25f9374ed5abbf00ff778f5dce428579f25c4853822"
+      url "https://github.com/wgzhao/hdfs/releases/download/v2.13.0/gohdfs-v2.13.0-darwin-arm64.tar.gz"
+      sha256 "2eaab9a91153d26ccffd837d61e70f0070597386a585dc3dfe9edcaa57c783f8"
     end
     on_intel do
-      url "https://github.com/wgzhao/hdfs/releases/download/v2.12.0/gohdfs-v2.12.0-darwin-amd64.tar.gz"
-      sha256 "7600394574b760cf9743871c7100b4fb1ffc69cc969db3bf759bc0c83e5a916e"
+      url "https://github.com/wgzhao/hdfs/releases/download/v2.13.0/gohdfs-v2.13.0-darwin-amd64.tar.gz"
+      sha256 "fbff7a02e9541f700c8338bea9e5d2dfd4433801c7bafec4a990a583f7f2a99f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/wgzhao/hdfs/releases/download/v2.12.0/gohdfs-v2.12.0-linux-arm64.tar.gz"
-      sha256 "9ace68eaf4422437c24cc487267a002f915cc66bc1bbf4d42ab16849b5a846c3"
+      url "https://github.com/wgzhao/hdfs/releases/download/v2.13.0/gohdfs-v2.13.0-linux-arm64.tar.gz"
+      sha256 "9047bedf9e9cbc5aa0c74dadbca0d9e62aece3f5796f48423c9ce9a08da84260"
     end
     on_intel do
-      url "https://github.com/wgzhao/hdfs/releases/download/v2.12.0/gohdfs-v2.12.0-linux-amd64.tar.gz"
-      sha256 "77d3948b038b4c0c22c94604b14499d4003c31c8f387afa7b32f703a500cb3f5"
+      url "https://github.com/wgzhao/hdfs/releases/download/v2.13.0/gohdfs-v2.13.0-linux-amd64.tar.gz"
+      sha256 "a5ef45257a81adca6d8baba891c64aec355f8f49f7c6b63ccb56c1e9a203285f"
     end
   end
 
