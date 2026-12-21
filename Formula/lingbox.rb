@@ -33,6 +33,14 @@ class Lingbox < Formula
     bin.install cached_download => "lingbox"
   end
 
+  def caveats
+    <<~EOS
+      To install the `lb` alias, short subcommand aliases (`lbcp`, `lbws`, ...),
+      and tab completion, run:
+        lingbox shell install
+    EOS
+  end
+
   test do
     assert_match version.to_s, shell_output("#{bin}/lingbox --version")
   end
