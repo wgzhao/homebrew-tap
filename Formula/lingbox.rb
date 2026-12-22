@@ -9,23 +9,23 @@ class Lingbox < Formula
   # are self-contained and have no runtime dependencies.
   on_macos do
     on_arm do
-      url "https://github.com/wgzhao/lingbox/releases/download/v0.14.0/lingbox-macos-arm64"
-      sha256 "e7502b68e28405f25f6fe0689b1060c083357480d509b3e396789868f84c39ac"
+      url "https://github.com/wgzhao/lingbox/releases/download/v0.15.0/lingbox-macos-arm64"
+      sha256 "f107ad6581a02533e3cea702981f938195e149ffb1c3d129fd2b84892a0d36a6"
     end
     on_intel do
-      url "https://github.com/wgzhao/lingbox/releases/download/v0.14.0/lingbox-macos-x86-64"
-      sha256 "db45bcee4654615f759e34cb311dea83282f3def0a50f87548aee28dc3cd9c1b"
+      url "https://github.com/wgzhao/lingbox/releases/download/v0.15.0/lingbox-macos-x86-64"
+      sha256 "fad4254a31bd7a0875975937a5d8ee2046cd947952b0213c4681853036081016"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/wgzhao/lingbox/releases/download/v0.14.0/lingbox-linux-arm64"
-      sha256 "cb8447152301e8244bc94a81c34712d4751bafa2bae5c837ce5199c95ac29fb2"
+      url "https://github.com/wgzhao/lingbox/releases/download/v0.15.0/lingbox-linux-arm64"
+      sha256 "b39e0681a1f32de88f66d444b97452fa2b3552a2f41196b2544de8d575884b4e"
     end
     on_intel do
-      url "https://github.com/wgzhao/lingbox/releases/download/v0.14.0/lingbox-linux-x86-64"
-      sha256 "1b4815baf0266f130ecf2eea04602efb76f46ef45148b2a97861b24aac82c925"
+      url "https://github.com/wgzhao/lingbox/releases/download/v0.15.0/lingbox-linux-x86-64"
+      sha256 "b6f90e4b9e7c33becd90928ac024e50f97a8a8ec4d51b67091269ceb571ab1c0"
     end
   end
 
